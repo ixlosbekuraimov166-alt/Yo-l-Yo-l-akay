@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Mijoz panel</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Mijoz paneli</h2>
+
+        <p id="welcome"></p>
+        <p id="location"></p>
+
+        <button onclick="findLocation()">📍 Taxi aniqlash</button>
+        <button onclick="callTaxi()">📞 Taxi chaqirish</button>
+        <button onclick="goSettings()">⚙ Sozlamalar</button>
+        <button onclick="logout()">⬅ Chiqish</button>
+<div id="map" style="height:300px;margin-top:15px;"></div>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>  
+</div>
+
+    <script src="script.js"></script>
+
+    <script>
+        let user = JSON.parse(localStorage.getItem("profile"));
+        if (user) {
+            document.getElementById("welcome").innerText = "Xush kelibsiz " + user.name;
+        } else {
+            window.location.href = "index.html";
+        }
+    </script>
+
+</body><script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+let map = L.map('map').setView([41.2995, 69.2401], 12);
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+    maxZoom:19
+}).addTo(map);
+
+if(navigator.geolocation){
+navigator.geolocation.getCurrentPosition(pos=>{
+let lat=pos.coords.latitude;
+let lon=pos.coords.longitude;
+
+map.setView([lat,lon],14);
+
+L.marker([lat,lon]).addTo(map)
+.bindPopup("Sizning joylashuv").openPopup();
+
+});
+}
+</script>
+
+</html>

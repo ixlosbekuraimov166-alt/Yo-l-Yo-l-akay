@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<title>Yol-yo‘lakay</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Yol-yo‘lakay</h1>
+
+<h2 id="titleText">Rolingizni tanlang</h2>
+
+<select onchange="changeLanguage(this.value)">
+<option value="uz">O‘zbek</option>
+<option value="ru">Русский</option>
+<option value="en">English</option>
+<option value="ar">العربية</option>
+</select>
+
+<br>
+
+<button onclick="goRegister('customer')">👤 Mijoz</button>
+<button onclick="goRegister('driver')">🚕 Taxi haydovchi</button>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

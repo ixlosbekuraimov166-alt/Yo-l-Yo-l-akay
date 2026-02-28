@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Haydovchi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Haydovchi paneli</h2>
+
+        <p id="welcome"></p>
+
+        <button onclick="goSettings()">⚙ Sozlamalar</button>
+        <button onclick="logout()">⬅ Chiqish</button>
+
+    </div>
+
+    <script src="script.js"></script>
+
+    <script>
+        let user = JSON.parse(localStorage.getItem("profile"));
+        if (user) {
+            document.getElementById("welcome").innerText = "Haydovchi " + user.name;
+        } else {
+            window.location.href = "index.html";
+        }
+    </script>
+
+</body>
+
+</html>
